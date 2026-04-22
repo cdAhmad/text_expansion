@@ -51,7 +51,7 @@ import androidx.core.content.ContextCompat
 import java.io.Serializable
 import java.lang.ref.WeakReference
 
-class SpanUtils constructor(val mTextView: TextView) {
+class SpanHelper constructor(val mTextView: TextView) {
     @IntDef(ALIGN_BOTTOM, ALIGN_BASELINE, ALIGN_CENTER, ALIGN_TOP)
     @Retention(AnnotationRetention.SOURCE)
     annotation class Align
@@ -165,9 +165,9 @@ class SpanUtils constructor(val mTextView: TextView) {
      *  * [Spanned.SPAN_EXCLUSIVE_EXCLUSIVE]
      *  * [Spanned.SPAN_EXCLUSIVE_INCLUSIVE]
      * 
-     * @return the single [SpanUtils] instance
+     * @return the single [SpanHelper] instance
      */
-    fun setFlag(flag: Int): SpanUtils {
+    fun setFlag(flag: Int): SpanHelper {
         this.flag = flag
         return this
     }
@@ -176,9 +176,9 @@ class SpanUtils constructor(val mTextView: TextView) {
      * Set the span of foreground's color.
      * 
      * @param color The color of foreground
-     * @return the single [SpanUtils] instance
+     * @return the single [SpanHelper] instance
      */
-    fun setForegroundColor(@ColorInt color: Int): SpanUtils {
+    fun setForegroundColor(@ColorInt color: Int): SpanHelper {
         this.foregroundColor = color
         return this
     }
@@ -187,9 +187,9 @@ class SpanUtils constructor(val mTextView: TextView) {
      * Set the span of background's color.
      * 
      * @param color The color of background
-     * @return the single [SpanUtils] instance
+     * @return the single [SpanHelper] instance
      */
-    fun setBackgroundColor(@ColorInt color: Int): SpanUtils {
+    fun setBackgroundColor(@ColorInt color: Int): SpanHelper {
         this.backgroundColor = color
         return this
     }
@@ -198,9 +198,9 @@ class SpanUtils constructor(val mTextView: TextView) {
      * Set the span of line height.
      * 
      * @param lineHeight The line height, in pixel.
-     * @return the single [SpanUtils] instance
+     * @return the single [SpanHelper] instance
      */
-    fun setLineHeight(@IntRange(from = 0) lineHeight: Int): SpanUtils {
+    fun setLineHeight(@IntRange(from = 0) lineHeight: Int): SpanHelper {
         return setLineHeight(lineHeight, ALIGN_CENTER)
     }
 
@@ -214,12 +214,12 @@ class SpanUtils constructor(val mTextView: TextView) {
      *  * Align.ALIGN_CENTER
      *  * Align.ALIGN_BOTTOM
      * 
-     * @return the single [SpanUtils] instance
+     * @return the single [SpanHelper] instance
      */
     fun setLineHeight(
         @IntRange(from = 0) lineHeight: Int,
         @Align align: Int
-    ): SpanUtils {
+    ): SpanHelper {
         this.lineHeight = lineHeight
         this.alignLine = align
         return this
@@ -229,9 +229,9 @@ class SpanUtils constructor(val mTextView: TextView) {
      * Set the span of quote's color.
      * 
      * @param color The color of quote
-     * @return the single [SpanUtils] instance
+     * @return the single [SpanHelper] instance
      */
-    fun setQuoteColor(@ColorInt color: Int): SpanUtils {
+    fun setQuoteColor(@ColorInt color: Int): SpanHelper {
         return setQuoteColor(color, 2, 2)
     }
 
@@ -241,13 +241,13 @@ class SpanUtils constructor(val mTextView: TextView) {
      * @param color       The color of quote.
      * @param stripeWidth The width of stripe, in pixel.
      * @param gapWidth    The width of gap, in pixel.
-     * @return the single [SpanUtils] instance
+     * @return the single [SpanHelper] instance
      */
     fun setQuoteColor(
         @ColorInt color: Int,
         @IntRange(from = 1) stripeWidth: Int,
         @IntRange(from = 0) gapWidth: Int
-    ): SpanUtils {
+    ): SpanHelper {
         this.quoteColor = color
         this.stripeWidth = stripeWidth
         this.quoteGapWidth = gapWidth
@@ -259,12 +259,12 @@ class SpanUtils constructor(val mTextView: TextView) {
      * 
      * @param first The indent for the first line of the paragraph.
      * @param rest  The indent for the remaining lines of the paragraph.
-     * @return the single [SpanUtils] instance
+     * @return the single [SpanHelper] instance
      */
     fun setLeadingMargin(
         @IntRange(from = 0) first: Int,
         @IntRange(from = 0) rest: Int
-    ): SpanUtils {
+    ): SpanHelper {
         this.first = first
         this.rest = rest
         return this
@@ -274,9 +274,9 @@ class SpanUtils constructor(val mTextView: TextView) {
      * Set the span of bullet.
      * 
      * @param gapWidth The width of gap, in pixel.
-     * @return the single [SpanUtils] instance
+     * @return the single [SpanHelper] instance
      */
-    fun setBullet(@IntRange(from = 0) gapWidth: Int): SpanUtils {
+    fun setBullet(@IntRange(from = 0) gapWidth: Int): SpanHelper {
         return setBullet(0, 3, gapWidth)
     }
 
@@ -286,13 +286,13 @@ class SpanUtils constructor(val mTextView: TextView) {
      * @param color    The color of bullet.
      * @param radius   The radius of bullet, in pixel.
      * @param gapWidth The width of gap, in pixel.
-     * @return the single [SpanUtils] instance
+     * @return the single [SpanHelper] instance
      */
     fun setBullet(
         @ColorInt color: Int,
         @IntRange(from = 0) radius: Int,
         @IntRange(from = 0) gapWidth: Int
-    ): SpanUtils {
+    ): SpanHelper {
         this.bulletColor = color
         this.bulletRadius = radius
         this.bulletGapWidth = gapWidth
@@ -303,9 +303,9 @@ class SpanUtils constructor(val mTextView: TextView) {
      * Set the span of font's size.
      * 
      * @param size The size of font.
-     * @return the single [SpanUtils] instance
+     * @return the single [SpanHelper] instance
      */
-    fun setFontSize(@IntRange(from = 0) size: Int): SpanUtils {
+    fun setFontSize(@IntRange(from = 0) size: Int): SpanHelper {
         return setFontSize(size, false)
     }
 
@@ -314,9 +314,9 @@ class SpanUtils constructor(val mTextView: TextView) {
      * 
      * @param size The size of font.
      * @param isSp True to use sp, false to use pixel.
-     * @return the single [SpanUtils] instance
+     * @return the single [SpanHelper] instance
      */
-    fun setFontSize(@IntRange(from = 0) size: Int, isSp: Boolean): SpanUtils {
+    fun setFontSize(@IntRange(from = 0) size: Int, isSp: Boolean): SpanHelper {
         if (isSp) {
             val fontScale = Resources.getSystem().displayMetrics.scaledDensity
             this.fontSize = (size * fontScale + 0.5f).toInt()
@@ -330,9 +330,9 @@ class SpanUtils constructor(val mTextView: TextView) {
      * Set the span of proportion of font.
      * 
      * @param proportion The proportion of font.
-     * @return the single [SpanUtils] instance
+     * @return the single [SpanHelper] instance
      */
-    fun setFontProportion(proportion: Float): SpanUtils {
+    fun setFontProportion(proportion: Float): SpanHelper {
         this.proportion = proportion
         return this
     }
@@ -341,9 +341,9 @@ class SpanUtils constructor(val mTextView: TextView) {
      * Set the span of transverse proportion of font.
      * 
      * @param proportion The transverse proportion of font.
-     * @return the single [SpanUtils] instance
+     * @return the single [SpanHelper] instance
      */
-    fun setFontXProportion(proportion: Float): SpanUtils {
+    fun setFontXProportion(proportion: Float): SpanHelper {
         this.xProportion = proportion
         return this
     }
@@ -351,9 +351,9 @@ class SpanUtils constructor(val mTextView: TextView) {
     /**
      * Set the span of strikethrough.
      * 
-     * @return the single [SpanUtils] instance
+     * @return the single [SpanHelper] instance
      */
-    fun setStrikethrough(): SpanUtils {
+    fun setStrikethrough(): SpanHelper {
         this.isStrikethrough = true
         return this
     }
@@ -361,9 +361,9 @@ class SpanUtils constructor(val mTextView: TextView) {
     /**
      * Set the span of underline.
      * 
-     * @return the single [SpanUtils] instance
+     * @return the single [SpanHelper] instance
      */
-    fun setUnderline(): SpanUtils {
+    fun setUnderline(): SpanHelper {
         this.isUnderline = true
         return this
     }
@@ -371,9 +371,9 @@ class SpanUtils constructor(val mTextView: TextView) {
     /**
      * Set the span of superscript.
      * 
-     * @return the single [SpanUtils] instance
+     * @return the single [SpanHelper] instance
      */
-    fun setSuperscript(): SpanUtils {
+    fun setSuperscript(): SpanHelper {
         this.isSuperscript = true
         return this
     }
@@ -381,9 +381,9 @@ class SpanUtils constructor(val mTextView: TextView) {
     /**
      * Set the span of subscript.
      * 
-     * @return the single [SpanUtils] instance
+     * @return the single [SpanHelper] instance
      */
-    fun setSubscript(): SpanUtils {
+    fun setSubscript(): SpanHelper {
         this.isSubscript = true
         return this
     }
@@ -391,9 +391,9 @@ class SpanUtils constructor(val mTextView: TextView) {
     /**
      * Set the span of bold.
      * 
-     * @return the single [SpanUtils] instance
+     * @return the single [SpanHelper] instance
      */
-    fun setBold(): SpanUtils {
+    fun setBold(): SpanHelper {
         isBold = true
         return this
     }
@@ -401,9 +401,9 @@ class SpanUtils constructor(val mTextView: TextView) {
     /**
      * Set the span of italic.
      * 
-     * @return the single [SpanUtils] instance
+     * @return the single [SpanHelper] instance
      */
-    fun setItalic(): SpanUtils {
+    fun setItalic(): SpanHelper {
         isItalic = true
         return this
     }
@@ -411,9 +411,9 @@ class SpanUtils constructor(val mTextView: TextView) {
     /**
      * Set the span of bold italic.
      * 
-     * @return the single [SpanUtils] instance
+     * @return the single [SpanHelper] instance
      */
-    fun setBoldItalic(): SpanUtils {
+    fun setBoldItalic(): SpanHelper {
         isBoldItalic = true
         return this
     }
@@ -427,9 +427,9 @@ class SpanUtils constructor(val mTextView: TextView) {
      *  * serif
      *  * sans-serif
      * 
-     * @return the single [SpanUtils] instance
+     * @return the single [SpanHelper] instance
      */
-    fun setFontFamily(fontFamily: String): SpanUtils {
+    fun setFontFamily(fontFamily: String): SpanHelper {
         this.fontFamily = fontFamily
         return this
     }
@@ -438,9 +438,9 @@ class SpanUtils constructor(val mTextView: TextView) {
      * Set the span of typeface.
      * 
      * @param typeface The typeface.
-     * @return the single [SpanUtils] instance
+     * @return the single [SpanHelper] instance
      */
-    fun setTypeface(typeface: Typeface): SpanUtils {
+    fun setTypeface(typeface: Typeface): SpanHelper {
         this.typeface = typeface
         return this
     }
@@ -454,9 +454,9 @@ class SpanUtils constructor(val mTextView: TextView) {
      *  * Alignment.ALIGN_OPPOSITE
      *  * Alignment.ALIGN_CENTER
      * 
-     * @return the single [SpanUtils] instance
+     * @return the single [SpanHelper] instance
      */
-    fun setHorizontalAlign(alignment: Layout.Alignment): SpanUtils {
+    fun setHorizontalAlign(alignment: Layout.Alignment): SpanHelper {
         this.alignment = alignment
         return this
     }
@@ -471,9 +471,9 @@ class SpanUtils constructor(val mTextView: TextView) {
      *  * Align.ALIGN_BASELINE
      *  * Align.ALIGN_BOTTOM
      * 
-     * @return the single [SpanUtils] instance
+     * @return the single [SpanHelper] instance
      */
-    fun setVerticalAlign(@Align align: Int): SpanUtils {
+    fun setVerticalAlign(@Align align: Int): SpanHelper {
         this.verticalAlign = align
         return this
     }
@@ -484,9 +484,9 @@ class SpanUtils constructor(val mTextView: TextView) {
      * Must set `view.setMovementMethod(LinkMovementMethod.getInstance())`
      * 
      * @param clickSpan The span of click.
-     * @return the single [SpanUtils] instance
+     * @return the single [SpanHelper] instance
      */
-    fun setClickSpan(clickSpan: ClickableSpan): SpanUtils {
+    fun setClickSpan(clickSpan: ClickableSpan): SpanHelper {
         setMovementMethodIfNeed()
         this.clickSpan = clickSpan
         return this
@@ -500,13 +500,13 @@ class SpanUtils constructor(val mTextView: TextView) {
      * @param color         The color of click span.
      * @param underlineText True to support underline, false otherwise.
      * @param listener      The listener of click span.
-     * @return the single [SpanUtils] instance
+     * @return the single [SpanHelper] instance
      */
     fun setClickSpan(
         @ColorInt color: Int,
         underlineText: Boolean,
         listener: View.OnClickListener?
-    ): SpanUtils {
+    ): SpanHelper {
         setMovementMethodIfNeed()
         this.clickSpan = object : ClickableSpan() {
             override fun updateDrawState(paint: TextPaint) {
@@ -529,9 +529,9 @@ class SpanUtils constructor(val mTextView: TextView) {
      * Must set `view.setMovementMethod(LinkMovementMethod.getInstance())`
      * 
      * @param url The url.
-     * @return the single [SpanUtils] instance
+     * @return the single [SpanHelper] instance
      */
-    fun setUrl(url: String): SpanUtils {
+    fun setUrl(url: String): SpanHelper {
         setMovementMethodIfNeed()
         this.url = url
         return this
@@ -554,12 +554,12 @@ class SpanUtils constructor(val mTextView: TextView) {
      *  * [Blur.OUTER]
      *  * [Blur.INNER]
      * 
-     * @return the single [SpanUtils] instance
+     * @return the single [SpanHelper] instance
      */
     fun setBlur(
         @FloatRange(from = 0.0, fromInclusive = false) radius: Float,
         style: Blur?
-    ): SpanUtils {
+    ): SpanHelper {
         this.blurRadius = radius
         this.style = style
         return this
@@ -569,9 +569,9 @@ class SpanUtils constructor(val mTextView: TextView) {
      * Set the span of shader.
      * 
      * @param shader The shader.
-     * @return the single [SpanUtils] instance
+     * @return the single [SpanHelper] instance
      */
-    fun setShader(shader: Shader): SpanUtils {
+    fun setShader(shader: Shader): SpanHelper {
         this.shader = shader
         return this
     }
@@ -583,14 +583,14 @@ class SpanUtils constructor(val mTextView: TextView) {
      * @param dx          X-axis offset, in pixel.
      * @param dy          Y-axis offset, in pixel.
      * @param shadowColor The color of shadow.
-     * @return the single [SpanUtils] instance
+     * @return the single [SpanHelper] instance
      */
     fun setShadow(
         @FloatRange(from = 0.0, fromInclusive = false) radius: Float,
         dx: Float,
         dy: Float,
         shadowColor: Int
-    ): SpanUtils {
+    ): SpanHelper {
         this.shadowRadius = radius
         this.shadowDx = dx
         this.shadowDy = dy
@@ -603,9 +603,9 @@ class SpanUtils constructor(val mTextView: TextView) {
      * Set the spans.
      * 
      * @param spans The spans.
-     * @return the single [SpanUtils] instance
+     * @return the single [SpanHelper] instance
      */
-    fun setSpans(vararg spans: Any): SpanUtils {
+    fun setSpans(vararg spans: Any): SpanHelper {
         if (spans.size > 0) {
             this.spans.addAll(spans)
         }
@@ -616,9 +616,9 @@ class SpanUtils constructor(val mTextView: TextView) {
      * Append the text text.
      * 
      * @param text The text.
-     * @return the single [SpanUtils] instance
+     * @return the single [SpanHelper] instance
      */
-    fun append(text: CharSequence): SpanUtils {
+    fun append(text: CharSequence): SpanHelper {
         apply(mTypeCharSequence)
         mText = text
         return this
@@ -627,9 +627,9 @@ class SpanUtils constructor(val mTextView: TextView) {
     /**
      * Append one line.
      * 
-     * @return the single [SpanUtils] instance
+     * @return the single [SpanHelper] instance
      */
-    fun appendLine(): SpanUtils {
+    fun appendLine(): SpanHelper {
         apply(mTypeCharSequence)
         mText = LINE_SEPARATOR
         return this
@@ -638,9 +638,9 @@ class SpanUtils constructor(val mTextView: TextView) {
     /**
      * Append text and one line.
      * 
-     * @return the single [SpanUtils] instance
+     * @return the single [SpanHelper] instance
      */
-    fun appendLine(text: CharSequence): SpanUtils {
+    fun appendLine(text: CharSequence): SpanHelper {
         apply(mTypeCharSequence)
         mText = text.toString() + LINE_SEPARATOR
         return this
@@ -657,16 +657,16 @@ class SpanUtils constructor(val mTextView: TextView) {
      *  * Align.ALIGN_BASELINE
      *  * Align.ALIGN_BOTTOM
      * 
-     * @return the single [SpanUtils] instance
+     * @return the single [SpanHelper] instance
      */
     /**
      * Append one image.
      * 
      * @param bitmap The bitmap of image.
-     * @return the single [SpanUtils] instance
+     * @return the single [SpanHelper] instance
      */
     @JvmOverloads
-    fun appendImage(bitmap: Bitmap, @Align align: Int = ALIGN_BOTTOM): SpanUtils {
+    fun appendImage(bitmap: Bitmap, @Align align: Int = ALIGN_BOTTOM): SpanHelper {
         apply(mTypeImage)
         this.imageBitmap = bitmap
         this.alignImage = align
@@ -684,16 +684,16 @@ class SpanUtils constructor(val mTextView: TextView) {
      *  * Align.ALIGN_BASELINE
      *  * Align.ALIGN_BOTTOM
      * 
-     * @return the single [SpanUtils] instance
+     * @return the single [SpanHelper] instance
      */
     /**
      * Append one image.
      * 
      * @param drawable The drawable of image.
-     * @return the single [SpanUtils] instance
+     * @return the single [SpanHelper] instance
      */
     @JvmOverloads
-    fun appendImage(drawable: Drawable, @Align align: Int = ALIGN_BOTTOM): SpanUtils {
+    fun appendImage(drawable: Drawable, @Align align: Int = ALIGN_BOTTOM): SpanHelper {
         apply(mTypeImage)
         this.imageDrawable = drawable
         this.alignImage = align
@@ -705,10 +705,10 @@ class SpanUtils constructor(val mTextView: TextView) {
      * Append one image.
      * 
      * @param resourceId The resource id of image.
-     * @return the single [SpanUtils] instance
+     * @return the single [SpanHelper] instance
      */
     @JvmOverloads
-    fun appendImage(@DrawableRes resourceId: Int, @Align align: Int = ALIGN_BOTTOM): SpanUtils {
+    fun appendImage(@DrawableRes resourceId: Int, @Align align: Int = ALIGN_BOTTOM): SpanHelper {
         apply(mTypeImage)
         this.imageResourceId = resourceId
         this.alignImage = align
@@ -720,19 +720,19 @@ class SpanUtils constructor(val mTextView: TextView) {
      * 
      * @param size  The size of space.
      * @param color The color of space.
-     * @return the single [SpanUtils] instance
+     * @return the single [SpanHelper] instance
      */
     /**
      * Append space.
      * 
      * @param size The size of space.
-     * @return the single [SpanUtils] instance
+     * @return the single [SpanHelper] instance
      */
     @JvmOverloads
     fun appendSpace(
         @IntRange(from = 0) size: Int,
         @ColorInt color: Int = Color.TRANSPARENT
-    ): SpanUtils {
+    ): SpanHelper {
         apply(mTypeSpace)
         spaceSize = size
         spaceColor = color
@@ -1383,13 +1383,13 @@ class SpanUtils constructor(val mTextView: TextView) {
 
         private val LINE_SEPARATOR: String = System.lineSeparator() ?: "\n"
 
-        fun with(textView: TextView): SpanUtils {
-            return SpanUtils(textView)
+        fun with(textView: TextView): SpanHelper {
+            return SpanHelper(textView)
         }
     }
 }
-fun TextView.span(): SpanUtils {
-    return SpanUtils(this)
+fun TextView.span(): SpanHelper {
+    return SpanHelper(this)
 }
 
 fun TextView.html(html: String){
